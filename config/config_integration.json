@@ -1,0 +1,13 @@
+{
+  "url": "https://randomuser.me/api/",
+  "stream_name": "random_users",
+  "data_path": "results",
+  "schema": {
+    "properties": {
+      "gender": {"type": "string"},
+      "email": {"type": "string"},
+      "phone": {"type": "string"},
+      "nat": {"type": "string"}
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.etl_env/
+.env
+.venv
+env/
+venv/
+
+# ETL Output & Data Checkpoints
+output/
+*.log
+
+# Testing & Coverage
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+
+# Static Analysis & Linting Caches
+.mypy_cache/
+.ruff_cache/
+
+# OS & IDE Files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local/Temporary Artifacts
+.freebuff/

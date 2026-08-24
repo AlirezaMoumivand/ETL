@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+disallow_untyped_defs = true
+mypy_path = "."
+
+[[tool.mypy.overrides]]
+module = ["requests.*", "pandas.*", "pytest.*"]
+ignore_missing_imports = true
