@@ -1,17 +1,21 @@
 # etl_framework/targets/protocol_csv_target.py
-import json
 import csv
+import json
 import os
-from typing import Iterator, Dict, IO, Any
-from etl_framework.core.interfaces import Target
-from etl_framework.core.exceptions import LoadError
+from collections.abc import Iterator
+from typing import IO, Any
 
+from etl_framework.core.exceptions import LoadError
+from etl_framework.core.interfaces import ComponentFactory, Target
+
+
+@ComponentFactory.register_target("protocol_csv_target")
 class ProtocolCSVTarget(Target):
     def __init__(self, output_directory: str) -> None:
         self.output_directory = output_directory
         os.makedirs(self.output_directory, exist_ok=True)
-        self.file_handles: Dict[str, IO[Any]] = {}
-        self.writers: Dict[str, Any] = {}
+        self.file_handles: dict[str, IO[Any]] = {}
+        self.writers: dict[str, Any] = {}
 
     def write(self, stream_data: Iterator[str]) -> None:
         try:
@@ -29,11 +33,11 @@ class ProtocolCSVTarget(Target):
             for f in self.file_handles.values():
                 f.close()
 
-    def _handle_schema(self, msg: Dict[str, Any]) -> None:
+    def _handle_schema(self, msg: dict[str, Any]) -> None:
         stream = msg["stream"]
         schema = msg["schema"]
         file_path = os.path.join(self.output_directory, f"{stream}.csv")
-        
+
         if stream not in self.file_handles:
             self.file_handles[stream] = open(file_path, "a", newline="", encoding="utf-8")  # noqa: SIM115
             headers = list(schema.get("properties", {}).keys())
@@ -41,7 +45,7 @@ class ProtocolCSVTarget(Target):
             if os.path.getsize(file_path) == 0:
                 self.writers[stream].writeheader()
 
-    def _handle_record(self, msg: Dict[str, Any]) -> None:
+    def _handle_record(self, msg: dict[str, Any]) -> None:
         stream = msg["stream"]
         if stream in self.writers:
             try:
@@ -49,7 +53,7 @@ class ProtocolCSVTarget(Target):
             except Exception as exc:
                 raise LoadError(f"Row insertion failed for stream {stream}") from exc
 
-    def _handle_state(self, msg: Dict[str, Any]) -> None:
+    def _handle_state(self, msg: dict[str, Any]) -> None:
         state_file = os.path.join(self.output_directory, "state.json")
         with open(state_file, "w") as f:
             json.dump(msg["value"], f)

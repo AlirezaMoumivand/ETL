@@ -1,12 +1,17 @@
 # etl_project/etl_framework/sources/singer_api_source.py
-import requests
-from typing import Iterator, Dict, Any
-from etl_framework.core.interfaces import Source
-from etl_framework.core.singer_protocol import format_schema_message, format_record_message, format_state_message
-from etl_framework.core.exceptions import ExtractionError, SourceConnectionError
+from collections.abc import Iterator
+from typing import Any
 
+import requests
+
+from etl_framework.core.exceptions import ExtractionError, SourceConnectionError
+from etl_framework.core.interfaces import ComponentFactory, Source
+from etl_framework.core.singer_protocol import format_record_message, format_schema_message, format_state_message
+
+
+@ComponentFactory.register_source("protocol_api_source")
 class ProtocolAPISource(Source):
-    def __init__(self, config: Dict[str, Any]):
+    def __init__(self, config: dict[str, Any]):
         self.url = config["url"]
         self.stream_name = config.get("stream_name", "api_stream")
         self.schema = config["schema"]
@@ -42,5 +47,5 @@ class ProtocolAPISource(Source):
                     break
                 yield format_record_message(self.stream_name, row)
                 records_fetched += 1
-                
+
         yield format_state_message({"bookmarks": {self.stream_name: {"records_fetched": records_fetched}}})

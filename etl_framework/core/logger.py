@@ -1,20 +1,23 @@
 # etl_project/etl_framework/core/logger.py
 import json
 import logging
-from datetime import datetime, timezone
-from typing import Any, Dict
+from datetime import UTC, datetime
+from typing import Any
+
 
 class ETLJSONFormatter(logging.Formatter):
     """Formatter for structured JSON logging."""
+
     def format(self, record: logging.LogRecord) -> str:
-        log_obj: Dict[str, Any] = {
-            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        log_obj: dict[str, Any] = {
+            "timestamp": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "level": record.levelname,
-            "message": record.getMessage()
+            "message": record.getMessage(),
         }
         if hasattr(record, "custom_fields"):
             log_obj.update(record.custom_fields)
         return json.dumps(log_obj)
+
 
 def get_logger(service_name: str = "etl-engine") -> logging.Logger:
     logger = logging.getLogger(service_name)
@@ -24,6 +27,7 @@ def get_logger(service_name: str = "etl-engine") -> logging.Logger:
         logger.addHandler(handler)
         logger.setLevel(logging.INFO)
     return logger
+
 
 def log_event(logger: logging.Logger, level: int, event: str, run_id: str, **kwargs: Any) -> None:
     """

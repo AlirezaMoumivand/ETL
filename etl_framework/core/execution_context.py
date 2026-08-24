@@ -1,7 +1,7 @@
 # etl_project/etl_framework/core/execution_context.py
 import time
 from dataclasses import dataclass, field
-from typing import Dict
+
 
 @dataclass
 class StageMetadata:
@@ -25,13 +25,14 @@ class StageMetadata:
         self.status = status
         self.duration_ms = int((time.time() - self._start_time) * 1000)
 
+
 @dataclass
 class ExecutionContext:
     job_id: str
     run_id: str
     status: str = "PENDING"
     error_count: int = 0
-    stages: Dict[str, StageMetadata] = field(default_factory=dict)
+    stages: dict[str, StageMetadata] = field(default_factory=dict)
 
     def get_stage(self, stage_name: str) -> StageMetadata:
         if stage_name not in self.stages:

@@ -2,6 +2,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 import requests
+
 from etl_framework.core.exceptions import ExtractionError, SourceConnectionError
 from etl_framework.sources.singer_api_source import ProtocolAPISource
 

@@ -103,6 +103,7 @@ from etl_framework.sources.singer_api_source import ProtocolAPISource
 from etl_framework.core.transformers import ProtocolSchemaEnforcer
 from etl_framework.targets.protocol_csv_target import ProtocolCSVTarget
 
+
 def main() -> None:
     # Load configuration parameters
     with open("config/config_integration.json", "r") as config_file:
@@ -114,14 +115,11 @@ def main() -> None:
     target = ProtocolCSVTarget(output_directory="./output")
 
     # Orchestrate pipeline
-    pipeline = ETLPipeline(
-        source=source,
-        transformers=[transformer],
-        target=target
-    )
+    pipeline = ETLPipeline(source=source, transformers=[transformer], target=target)
 
     # Execute stream (query parameter defines total records to fetch)
     pipeline.run(query="10")
+
 
 if __name__ == "__main__":
     main()
